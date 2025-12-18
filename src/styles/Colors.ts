@@ -5,6 +5,9 @@ export const Colors = {
     Gray: "#696969ff",
     White: "#fff",
     LightBlue: "#5dd6e6ff",
-    LightGreen: "#77f065ff",
-    Black: "#0e0e0eff"
+    Black: "#0e0e0eff",
+    ValueGreen: "#2aab13ff",
+    ValueRed: "#c22424ff",
+    Gold: "#f69a23ff",
+    MontanteGreen: "rgba(33, 88, 19, 1)"
 }

@@ -1,8 +1,9 @@
-import { View, StyleSheet, Pressable } from "react-native";
-import { SearchInput } from "./search";
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Colors } from "../styles/Colors";
 import { router } from "expo-router";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Colors } from "../styles/Colors";
+import { SearchInput } from "./inputs/search";
+import { HeaderBox } from './headerBox';
 
 type Props = {
     value: string,
@@ -10,41 +11,39 @@ type Props = {
 }
 
 export function Header({ value, onChangeText }: Props) {
-    function handleToConfig(){
+    function handleToConfig() {
         router.push('/configPage')
     }
 
     //<Feather name="search" size={24} color="black" />
     return (
-        <View style={styles.box}>
+        <HeaderBox>
+            <View style={styles.box}>
 
-            <Pressable style={styles.configView} onPress={handleToConfig}>
-                <FontAwesome name="gear" size={35} color="black" style={{position: "absolute", left: 8, bottom: 1}} />
-                <FontAwesome name="gear" size={35} color={Colors.White} />
-            </Pressable>
-            
-            <View style={styles.searchContainer}>
-                <SearchInput value={value} onChangeText={onChangeText} />
+                <Pressable style={styles.configView} onPress={handleToConfig}>
+                    <FontAwesome name="gear" size={35} color="black" style={{ position: "absolute", left: 8, bottom: 1 }} />
+                    <FontAwesome name="gear" size={35} color={Colors.White} />
+                </Pressable>
+
+                <View style={styles.searchContainer}>
+                    <SearchInput value={value} onChangeText={onChangeText} />
+                </View>
             </View>
-            
-
-        </View>
+        </HeaderBox>
     )
 }
 
 const styles = StyleSheet.create({
     box: {
         width: "100%",
-        height: 130,
+        height: "100%",
         backgroundColor: Colors.DarkGray,
         color: "white",
-        padding: 10,
-        paddingTop: "12%",
-        paddingLeft: 20,
         display: "flex",
         flexDirection: "row-reverse",
         alignItems: "center",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        paddingHorizontal: 15
     },
 
     configView: {

@@ -1,22 +1,22 @@
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import { Pressable, Text, View, StyleSheet, DimensionValue } from "react-native";
 
 type Props = {
     value: string,
     onPress?: () => void,
-    width?: number,
+    width?: DimensionValue,
     bgColor?: string,
     textColor?: string
 }
 
 export function BotaoComText({ value, onPress, width = 100, bgColor = "white", textColor = "black" }: Props) {
     return (
-        <Pressable onPress={onPress || null} style={{ height: 40 }}>
+        <Pressable onPress={onPress || null } style={{ height: 40 }}>
             <View style={[styles.botoes, { width: width, backgroundColor: bgColor }]}>
                 <View>
                     <Text style={[styles.btnText, { color: textColor }]}>{value}</Text>
 
                     {textColor !== "black" && //Só carrega a sombra se o texto não for preto
-                        <Text style={[styles.btnText, { position: "absolute", zIndex: 0, left: 1, top: 1, }]}>{value}</Text>
+                        <Text style={[styles.btnText, { position: "absolute", zIndex: 0, left: 2, top: 2, }]}>{value}</Text>
                     }
                 </View>
             </View>

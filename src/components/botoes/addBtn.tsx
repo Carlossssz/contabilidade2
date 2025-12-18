@@ -3,10 +3,14 @@ import { StyleSheet, Pressable } from "react-native";
 import { Colors } from "../../styles/Colors";
 import { Link } from 'expo-router';
 
-export function AdicionarContaBtn() {
+type Props = {
+    rota: React.ComponentProps<typeof Link>["href"];
+}
+
+export function AddBtn({rota}: Props) {
 
     return (
-        <Link href="/addContaPainel" asChild>
+        <Link href={rota} asChild>
             <Pressable style={styles.btn}>
                 <AntDesign name="plus" size={40} color="black" />
             </Pressable>

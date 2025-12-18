@@ -1,8 +1,9 @@
 import { BotaoComText } from "@/src/components/botoes/botaoComText";
 import { Colors } from "@/src/styles/Colors";
-import { View, Text, Pressable, StyleSheet, Alert } from "react-native";
+import { View, StyleSheet, Alert, Text } from "react-native";
 import { deleteAllConta } from "@/src/services/contaCrud";
 import { router } from "expo-router";
+import { HeaderBox } from "@/src/components/headerBox";
 
 export default function ConfigPage() {
 
@@ -20,16 +21,24 @@ export default function ConfigPage() {
                     text: "Confirmar",
                     onPress: async () => {
                         await deleteAllConta();
-                        router.push('/')
+                        router.back();
                     }
                 }
             ]
         )
     }
 
-
     return (
         <View style={styles.body}>
+           <HeaderBox>
+                <View style={{flex: 1, display: "flex", alignItems: "center", justifyContent: "center"}}>
+                    <View >
+
+                    </View>
+                    <Text style={{color: "white"}}>AAAAAAAAAAAA</Text>
+                </View>
+           </HeaderBox>
+
             <View style={styles.container}>
                 <BotaoComText onPress={deleteAllContas} value="Excluir todas as contas" width={300} bgColor={"#4a4a4aff"} textColor="#d06060ff"/>
             </View>
@@ -39,16 +48,13 @@ export default function ConfigPage() {
 
 const styles = StyleSheet.create({
     body: {
-        padding: 15,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        paddingTop: 40
     },
 
     container: {
         width: "96%",
-        height: "97%",
         display: "flex",
         alignItems: "center"
     },
@@ -61,5 +67,6 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         borderRadius: 10,
         backgroundColor: Colors.DarkGray
-    }
+    },
+
 })

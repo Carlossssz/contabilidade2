@@ -1,25 +1,24 @@
-import { StyleSheet, View } from "react-native";
-import { useState } from "react";
-import { Colors } from "../src/styles/Colors";
-import { InputText } from "@/src/components/inputText";
-import { router } from "expo-router";
 import { BotaoComText } from "@/src/components/botoes/botaoComText";
+import { InputText } from "@/src/components/inputs/inputText";
 import { createConta } from "@/src/services/contaCrud";
-import { Alert } from "react-native";
+import { router } from "expo-router";
+import { useState } from "react";
+import { Alert, StyleSheet, View } from "react-native";
+import { Colors } from "../src/styles/Colors";
 
 export default function AddContaPainel() {
     const [title, setTitle] = useState("")
 
     const cancelar = () => {
-        router.push('/');
+        router.back();
     }
 
     async function criarConta() {
 
         if (title) {
             await createConta(title);
-            router.push('/');
-        }else{
+            router.back();
+        } else {
             Alert.alert("Nome Inválido", "Insira um nome para a conta!");
         }
 
@@ -92,8 +91,8 @@ const styles = StyleSheet.create({
         height: "95%",
         borderRadius: 10,
         position: "relative",
-        bottom: "93%",
-        left: "2%"
+        bottom: "94%",
+        left: "1%"
     },
 
     areaBotoes: {

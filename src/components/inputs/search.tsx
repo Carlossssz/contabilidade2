@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet, TextInput } from "react-native";
-import { Colors } from "../styles/Colors";
 import Feather from '@expo/vector-icons/Feather';
+import { StyleSheet, TextInput, View } from "react-native";
+import { Colors } from "../../styles/Colors";
 
 type Props = {
     value: string,
@@ -8,7 +8,6 @@ type Props = {
 }
 
 export function SearchInput({ value, onChangeText }: Props) {
-
 
     return (
         <View style={styles.search}>
